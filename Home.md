@@ -13,8 +13,7 @@ Example
 
 ### Library
 
-`library IEEE;
-
-use IEEE.STD_LOGIC_1164.ALL;`
+    `library IEEE;
+    use IEEE.STD_LOGIC_1164.ALL;`
 
 Package: STD_LOGIC_1164

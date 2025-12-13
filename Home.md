@@ -8,7 +8,7 @@ Prohibited:
 
 	entity eSimpleIO is
 		 Port ( x: in  STD_LOGIC;
-			f: out  bit);
+			   f: out  bit);
 	end eSimpleIO;
 
 	architecture Behavioral of eSimpleIO is

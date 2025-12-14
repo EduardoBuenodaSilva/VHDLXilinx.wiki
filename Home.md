@@ -166,58 +166,33 @@ Values:
 
 7. 'W': Represents a weak unknown signal. The value is weak, and it's impossible to determine if it should be '0' or '1'. 
 
+An object of the type STD_LOGIC_VECTOR is an Array of STD_LOGIC values
+
+Example
+
+	SIGNAL 	x1, x2, cin, cout, sel 	: STD_LOGIC;
+	SIGNAL 	C 						: STD_LOGIC_VECTOR(1 TO 4);
+	SIGNAL 	X, Y, S 				: STD_LOGIC_VECTOR(3 DOWNTO 0);
+
+STD_LOGIC_VECTORS signals can be used as binary numbers in arithmetic circuit by including in the code the statement
+
+	USE ieee.std_logic_signed.all; 		-- Compiler generates a circuit for signed numbers
+	USE ieee.std_logic_unsigned.all;	-- Compiler generates a circuit for unsigned numbers
+
+This package specifies that is legal to use the  STD_LOGIC_VECTOR signals with arithmetic operators like '+'
 
 
+### STD_ULOGIC type
 
-An object of the type BIT_VECTOR is a linear array of BIT objects
+The STD_LOGIC is a subtype of STD_ULOGIC
 
+Values: The same as STD_LOGIC
 
-	SIGNAL x1   : BIT;
-	SIGNAL c    : BIT_VECTOR(1 to 4);
-	SIGNAL Byte : BIT_VECTOR(7 downto 0);
+The only difference is has to with the concept of Resolution Function. 
 
+Resolution function is used to determine what value a signal should take if there are two sources for that signal
 
-In signal c the most-significant bit is referenced using the lowest index, and the least significant bit is referenced using the highest index.
-
-	c = b1 b2 b3 b4
-	1 - highest significant bit
-	4 - least significant bit
-
-Referencing individual bits, syntax c(index):
-
-	c <= "1010";
-
-Results in:
-
-	c(1) = 1
-	c(2) = 0
-	c(3) = 1
-	c(4) = 0
-
-This is useful to represent and array of bits.
-
-In signal Byte the most-signficant bit is referenced using the highest index, and the least signficant bit is reference using the lowest index.
-
-	Byte = b7 b6 b5 b4 b3 b2 b1 b0
-	7 - most significant bit
-	0 - least signficat bit
-
-Is useful if the signal represents a binary number
-
-Referencing individual bits, syntax c(index):
-
-	Byte <= "10011000";
-
-Results in:
-
-	Byte(7) = 1
-	Byte(6) = 0
-	Byte(5) = 0
-	Byte(4) = 1
-	Byte(3) = 1
-	Byte(2) = 0
-	Byte(1) = 0
-	Byte(0) = 0
+![Resolution Function](/images/Capture.png)
 
 
 VHDL is Strongly data typed

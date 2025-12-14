@@ -8,6 +8,7 @@ VHDL is not case sensitive
 
 	--This a Valid Comment in VHDL
 
+### Data Object
 
 Information is represented in VHDL as data Objects
 Types: signals, constants and variables
@@ -34,6 +35,39 @@ For circuits the most important is signals, they represent the logic signais in 
 
 
 ### Data Object Values and Number
+
+Representation of a single eletrical signal: '1' or '0'
+Representation of a multiple signal: "1020" - 4 bit signal, "10111001" - 8 bit signal
+
+The value "1001" can represent a 4-bit signal and a the integer 9
+
+Integers can be represented by the number without any quotes
+
+### Signal Data Object
+
+Represents eletrical signals
+
+Areas of declaration:
+	1. In an entity declaration
+	2. Declarative section of Architecture
+	3. Declarative section of a package
+
+Must be declared with an associated type.
+
+	signal sinal_name : type_name;
+
+We are going to describe 10 signal types only.
+
+	BIT
+	BIT_VECTOR
+	STD_LOGIC
+	STD_LOGIC_VECTOR
+	STD_ULOGIC
+	SIGNED
+	UNSIGNED
+	INTEGER
+	ENUMERATION
+	BOOLEAN
 
 
 VHDL is Strongly data typed

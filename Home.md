@@ -54,20 +54,20 @@ Areas of declaration:
 
 Must be declared with an associated type.
 
-	signal sinal_name : type_name;
+	--signal sinal_name : type_name;
 
 We are going to describe 10 signal types only.
 
-	BIT
-	BIT_VECTOR
-	STD_LOGIC
-	STD_LOGIC_VECTOR
-	STD_ULOGIC
-	SIGNED
-	UNSIGNED
-	INTEGER
-	ENUMERATION
-	BOOLEAN
+	--BIT
+	--BIT_VECTOR
+	--STD_LOGIC
+	--STD_LOGIC_VECTOR
+	--STD_ULOGIC
+	--SIGNED
+	--UNSIGNED
+	--INTEGER
+	--ENUMERATION
+	--BOOLEAN
 
 ### BIT and BIT_VECTOR types
 
@@ -87,9 +87,9 @@ An object of the type BIT_VECTOR is a linear array of BIT objects
 
 In signal c the most-significant bit is referenced using the lowest index, and the least significant bit is referenced using the highest index.
 
-	c = b1 b2 b3 b4
-	1 - highest significant bit
-	4 - least significant bit
+	--c = b1 b2 b3 b4
+	--1 - highest significant bit
+	--4 - least significant bit
 
 Referencing individual bits, syntax c(index):
 
@@ -97,18 +97,18 @@ Referencing individual bits, syntax c(index):
 
 Results in:
 
-	c(1) = 1
-	c(2) = 0
-	c(3) = 1
-	c(4) = 0
+	--c(1) = 1
+	--c(2) = 0
+	--c(3) = 1
+	--c(4) = 0
 
 This is useful to represent and array of bits.
 
 In signal Byte the most-signficant bit is referenced using the highest index, and the least signficant bit is reference using the lowest index.
 
-	Byte = b7 b6 b5 b4 b3 b2 b1 b0
-	7 - most significant bit
-	0 - least signficat bit
+	--Byte = b7 b6 b5 b4 b3 b2 b1 b0
+	--7 - most significant bit
+	--0 - least signficat bit
 
 Is useful if the signal represents a binary number
 
@@ -118,14 +118,14 @@ Referencing individual bits, syntax c(index):
 
 Results in:
 
-	Byte(7) = 1
-	Byte(6) = 0
-	Byte(5) = 0
-	Byte(4) = 1
-	Byte(3) = 1
-	Byte(2) = 0
-	Byte(1) = 0
-	Byte(0) = 0
+	--Byte(7) = 1
+	--Byte(6) = 0
+	--Byte(5) = 0
+	--Byte(4) = 1
+	--Byte(3) = 1
+	--Byte(2) = 0
+	--Byte(1) = 0
+	--Byte(0) = 0
 
 
 
@@ -142,23 +142,31 @@ Provides access to the std_logic_1164 package
 
 Values: 
 
-	'0' - Strong Low Signal
-	'1' - Strong High Signal
-	'Z' - High Impedance
-	'-' - Don't Care
-	'L' - Weak Low Signal
-	'H' - Weak High Signal 
-	'U' - Unitialized
-	'X' - Unknown
-	'W' - Unknown Signal
+	'0' -- Strong Low Signal
+	'1' -- Strong High Signal
+	'Z' -- High Impedance
+	'-' -- Don't Care
+	'L' -- Weak Low Signal
+	'H' -- Weak High Signal 
+	'U' -- Unitialized
+	'X' -- Unknown
+	'W' -- Unknown Signal
 
-'L': Represents a weak logic low signal. If a strong '1' and a weak 'L' are driven onto the same signal, the strong '1' prevails.
-'H': Represents a weak logic high signal. If a strong '0' and a weak 'H' are driven onto the same signal, the strong '0' prevails.
-'W': Represents a weak unknown signal. The value is weak, and it's impossible to determine if it should be '0' or '1'. 
-'U': Uninitialized. The default value for all signals at the start of a simulation, indicating that a signal has not yet been assigned a value.
-'X': Unknown (forcing). Indicates an unresolvable conflict, typically when multiple strong drivers attempt to assign different values (e.g., '0' and '1') to the same signal.
-'Z': High Impedance. Represents a floating signal, as produced by a tri-state buffer when its output is disabled (disconnected).
-'-': Don't Care. Used to explicitly state that the logic value of a signal does not matter in a given context (e.g., within a case statement or a truth table), which can assist synthesis tools in optimizing the design. 
+1. 'Z': High Impedance. Represents a floating signal, as produced by a tri-state buffer when its output is disabled (disconnected).
+
+2. '-': Don't Care. Used to explicitly state that the logic value of a signal does not matter in a given context (e.g., within a case statement or a truth table), which can assist synthesis tools in optimizing the design. 
+
+3. 'L': Represents a weak logic low signal. If a strong '1' and a weak 'L' are driven onto the same signal, the strong '1' prevails.
+
+4. 'H': Represents a weak logic high signal. If a strong '0' and a weak 'H' are driven onto the same signal, the strong '0' prevails.
+
+5. 'U': Uninitialized. The default value for all signals at the start of a simulation, indicating that a signal has not yet been assigned a value.
+
+6. 'X': Unknown (forcing). Indicates an unresolvable conflict, typically when multiple strong drivers attempt to assign different values (e.g., '0' and '1') to the same signal.
+
+7. 'W': Represents a weak unknown signal. The value is weak, and it's impossible to determine if it should be '0' or '1'. 
+
+
 
 
 An object of the type BIT_VECTOR is a linear array of BIT objects

@@ -192,7 +192,7 @@ The only difference is has to with the concept of Resolution Function.
 
 Resolution function is used to determine what value a signal should take if there are two sources for that signal
 
-<img width="374" height="410" alt="Capture" src="https://github.com/user-attachments/assets/b2e5a8de-e7be-4ea7-a065-de6016ad29a9" />
+<img width="324" height="360" alt="Capture" src="https://github.com/user-attachments/assets/b2e5a8de-e7be-4ea7-a065-de6016ad29a9" />
 
 VHDL is Strongly data typed
 

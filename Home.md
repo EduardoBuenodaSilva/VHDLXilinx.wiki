@@ -69,6 +69,148 @@ We are going to describe 10 signal types only.
 	ENUMERATION
 	BOOLEAN
 
+### BIT and BIT_VECTOR types
+
+Are defined in VHDL Standard IEEE 1076 and 1164
+
+No library is necessary
+
+Values: '0' and '1'
+
+An object of the type BIT_VECTOR is a linear array of BIT objects
+
+
+	SIGNAL x1   : BIT;
+	SIGNAL c    : BIT_VECTOR(1 to 4);
+	SIGNAL Byte : BIT_VECTOR(7 downto 0);
+
+
+In signal c the most-significant bit is referenced using the lowest index, and the least significant bit is referenced using the highest index.
+
+	c = b1 b2 b3 b4
+	1 - highest significant bit
+	4 - least significant bit
+
+Referencing individual bits, syntax c(index):
+
+	c <= "1010";
+
+Results in:
+
+	c(1) = 1
+	c(2) = 0
+	c(3) = 1
+	c(4) = 0
+
+This is useful to represent and array of bits.
+
+In signal Byte the most-signficant bit is referenced using the highest index, and the least signficant bit is reference using the lowest index.
+
+	Byte = b7 b6 b5 b4 b3 b2 b1 b0
+	7 - most significant bit
+	0 - least signficat bit
+
+Is useful if the signal represents a binary number
+
+Referencing individual bits, syntax c(index):
+
+	Byte <= "10011000";
+
+Results in:
+
+	Byte(7) = 1
+	Byte(6) = 0
+	Byte(5) = 0
+	Byte(4) = 1
+	Byte(3) = 1
+	Byte(2) = 0
+	Byte(1) = 0
+	Byte(0) = 0
+
+
+
+### STD_LOGIC and STD_LOGIC_VECTOR types
+
+Are defined in VHDL Standard IEEE 1164
+
+Library is necessary, we must include the following
+
+	LIBRARY ieee;
+	USE  iee.std_logic_1164.all;
+
+Provides access to the std_logic_1164 package 
+
+Values: 
+
+	'0' - Strong Low Signal
+	'1' - Strong High Signal
+	'Z' - High Impedance
+	'-' - Don't Care
+	'L' - Weak Low Signal
+	'H' - Weak High Signal 
+	'U' - Unitialized
+	'X' - Unknown
+	'W' - Unknown Signal
+
+'L': Represents a weak logic low signal. If a strong '1' and a weak 'L' are driven onto the same signal, the strong '1' prevails.
+'H': Represents a weak logic high signal. If a strong '0' and a weak 'H' are driven onto the same signal, the strong '0' prevails.
+'W': Represents a weak unknown signal. The value is weak, and it's impossible to determine if it should be '0' or '1'. 
+'U': Uninitialized. The default value for all signals at the start of a simulation, indicating that a signal has not yet been assigned a value.
+'X': Unknown (forcing). Indicates an unresolvable conflict, typically when multiple strong drivers attempt to assign different values (e.g., '0' and '1') to the same signal.
+'Z': High Impedance. Represents a floating signal, as produced by a tri-state buffer when its output is disabled (disconnected).
+'-': Don't Care. Used to explicitly state that the logic value of a signal does not matter in a given context (e.g., within a case statement or a truth table), which can assist synthesis tools in optimizing the design. 
+
+
+An object of the type BIT_VECTOR is a linear array of BIT objects
+
+
+	SIGNAL x1   : BIT;
+	SIGNAL c    : BIT_VECTOR(1 to 4);
+	SIGNAL Byte : BIT_VECTOR(7 downto 0);
+
+
+In signal c the most-significant bit is referenced using the lowest index, and the least significant bit is referenced using the highest index.
+
+	c = b1 b2 b3 b4
+	1 - highest significant bit
+	4 - least significant bit
+
+Referencing individual bits, syntax c(index):
+
+	c <= "1010";
+
+Results in:
+
+	c(1) = 1
+	c(2) = 0
+	c(3) = 1
+	c(4) = 0
+
+This is useful to represent and array of bits.
+
+In signal Byte the most-signficant bit is referenced using the highest index, and the least signficant bit is reference using the lowest index.
+
+	Byte = b7 b6 b5 b4 b3 b2 b1 b0
+	7 - most significant bit
+	0 - least signficat bit
+
+Is useful if the signal represents a binary number
+
+Referencing individual bits, syntax c(index):
+
+	Byte <= "10011000";
+
+Results in:
+
+	Byte(7) = 1
+	Byte(6) = 0
+	Byte(5) = 0
+	Byte(4) = 1
+	Byte(3) = 1
+	Byte(2) = 0
+	Byte(1) = 0
+	Byte(0) = 0
+
 
 VHDL is Strongly data typed
 

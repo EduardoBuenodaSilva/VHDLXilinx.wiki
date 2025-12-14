@@ -1,6 +1,40 @@
-# VHDL
+# VHDL APPENDIX
 
-## Basic Informations
+## Based on Fundamentals of Digital Logic With VHDL Design Appendix A
+
+VHDL is not case sensitive
+
+### Comment
+
+	--This a Valid Comment in VHDL
+
+
+Information is represented in VHDL as data Objects
+Types: signals, constants and variables
+
+For circuits the most important is signals, they represent the logic signais in the circuit.
+
+### Data Object Names
+
+1. Any alphanumeric character may be used in the name as _
+2. A name canbot be a keyword
+3. A name it must begin with a letter
+4. A name cannot end with _
+5. A name cannot have two successives _
+
+	Valid Names:
+	1. x
+	2. x_1
+	3. xy
+
+	Invalid Names:
+	1. 1x_
+	2. _x1_
+	3. x__3
+
+
+### Data Object Values and Number
+
 
 VHDL is Strongly data typed
 

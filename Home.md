@@ -200,26 +200,35 @@ The type STD_LOGIC allows multiple sources for a signal, it resolve the correct 
 
 ### SIGNED and UNSIGNED types
 
-Library: std_logic_arith
 Library: IEEE.std_logic_signed.all
+
 Library: IEEE.std_logic_unsigned.all
 
-Thw two packages std_logic_signed and std_logic_unsigned adds arimethic operation to the type std_logic_vector, and interpret it implicitly as signed (std_logic_signed) or usigned (std_logic_unsined)
+The two packages std_logic_signed and std_logic_unsigned adds arimethic operation to the type std_logic_vector, and interpret it implicitly as signed (std_logic_signed) or usigned (std_logic_unsined)
 
 	Example:
 	Library IEEE
 	USE ieee.std_logic_signed.all  
-	
+
 	signed a, b: std_logic_vector(7 downto 0);  
 	signed c: std_logic_vector(7 downto 0);  
-	
+
 	c <= a+b; -- It will only work because we imported the packages above
 
 
+#### The SIGNED and UNSIGNED are types
 
-Defines the type of circuit that should be used to implement the arimethic operator, such as +, defines two signal types SIGNED and UNSIGNED, these are identical to STD_LOGIC_VECTOR, because they represent an array of STD_LOGIC signals. The purpose of these types is for the user to indicate in the VHDL code what kind of representation is being used.
+Library: numeric_std.all
+
+They come with the standard IEEE, besides std_logic_signed and std_logic_unsigned come under IEEE they were produced by Synopsys, being not standard, while SIGNED and UNSIGNED are standard from IEEE, what they do is to give arithmetic to std_logic_vector
 
 SIGNED is two's complement numbers
 
 UNSIGNED is unsigned numbers
+
+	```
+	Modern Way
+	
+	library IEEE
+	```
 

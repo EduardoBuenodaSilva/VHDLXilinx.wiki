@@ -235,5 +235,7 @@ UNSIGNED is unsigned numbers
 	
 	signal a,b : unsigned(7 downto 0);
 	signal c   : unsigned(7 downto 0);
+	
+	c <= a + b;
 
 

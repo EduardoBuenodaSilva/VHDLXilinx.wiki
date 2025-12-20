@@ -207,8 +207,8 @@ Library: IEEE.std_logic_unsigned.all
 The two packages std_logic_signed and std_logic_unsigned adds arimethic operation to the type std_logic_vector, and interpret it implicitly as signed (std_logic_signed) or usigned (std_logic_unsined)
 
 	Example:
-	Library IEEE
-	USE ieee.std_logic_signed.all  
+	Library IEEE;
+	USE ieee.std_logic_signed.all  ;
 
 	signed a, b: std_logic_vector(7 downto 0);  
 	signed c: std_logic_vector(7 downto 0);  
@@ -226,9 +226,14 @@ SIGNED is two's complement numbers
 
 UNSIGNED is unsigned numbers
 
-	```
+
 	Modern Way
 	
-	library IEEE
-	```
+	library IEEE;
+	use IEEE.std_logic_1164.all;
+	use IEEE.numeric_atd.all;
+	
+	signal a,b : unsigned(7 downto 0);
+	signal c   : unsigned(7 downto 0);
+
 

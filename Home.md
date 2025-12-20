@@ -208,10 +208,12 @@ Thw two packages std_logic_signed and std_logic_unsigned adds arimethic operatio
 
 	Example:
 	Library IEEE
-	USE ieee.std_logic_signed.all
-	 signed a, b: std_logic_vector(7 downto 0);
-	signed c: std_logic_vector(7 downto 0);
-	 c <= a+b; -- It will only work because we imported the packages above
+	USE ieee.std_logic_signed.all  
+	
+	signed a, b: std_logic_vector(7 downto 0);  
+	signed c: std_logic_vector(7 downto 0);  
+	
+	c <= a+b; -- It will only work because we imported the packages above
 
 
 

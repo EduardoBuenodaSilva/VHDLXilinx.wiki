@@ -194,34 +194,30 @@ Resolution function is used to determine what value a signal should take if ther
 
 <img width="274" height="310" alt="Capture" src="https://github.com/user-attachments/assets/b2e5a8de-e7be-4ea7-a065-de6016ad29a9" />
 
-VHDL is Strongly data typed
+In this case if both trigger for the two tri-state function were high, then in VHDL a resolution function would come into action to solve what value the output would receive.
 
-Prohibited:
+The type STD_LOGIC allows multiple sources for a signal, it resolve the correct value using a function that is provided with the STD_LOGIC_1164 package, the STD_ULOGIC does not permit a signal to have multiple sources.
 
-	entity eSimpleIO is
-		 Port ( x: in  STD_LOGIC;
-			   f: out  bit);
-	end eSimpleIO;
+### SIGNED and UNSIGNED types
 
-	architecture Behavioral of eSimpleIO is
-	begin
-		f <= x;
-	end Behavioral;
+Library: std_logic_arith
+Library: IEEE.std_logic_signed.all
+Library: IEEE.std_logic_unsigned.all
 
+Thw two packages std_logic_signed and std_logic_unsigned adds arimethic operation to the type std_logic_vector, and interpret it implicitly as signed (std_logic_signed) or usigned (std_logic_unsined)
 
-### Signal 
-1. Represented as Data Object
-2. Each data object has an associated Type
-
-Example 
-1. Bit: Values 0 and 1
-2. STD_LOGIC: (Standard for logic values) Values: 0, 1, - (Don't care), Z (High Impedance)
+	Example:
+	Library IEEE
+	USE ieee.std_logic_signed.all
+	 signed a, b: std_logic_vector(7 downto 0);
+	signed c: std_logic_vector(7 downto 0);
+	 c <= a+b; -- It will only work because we imported the packages above
 
 
-### Library
 
-    library IEEE;
-    use IEEE.STD_LOGIC_1164.ALL;
+Defines the type of circuit that should be used to implement the arimethic operator, such as +, defines two signal types SIGNED and UNSIGNED, these are identical to STD_LOGIC_VECTOR, because they represent an array of STD_LOGIC signals. The purpose of these types is for the user to indicate in the VHDL code what kind of representation is being used.
 
-Package: STD_LOGIC_1164
-To be unpack: .ALL
+SIGNED is two's complement numbers
+
+UNSIGNED is unsigned numbers
+

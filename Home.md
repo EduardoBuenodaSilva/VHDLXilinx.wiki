@@ -232,10 +232,105 @@ UNSIGNED is unsigned numbers
 	library IEEE;
 	use IEEE.std_logic_1164.all;
 	use IEEE.numeric_atd.all;
-	
+
 	signal a,b : unsigned(7 downto 0);
 	signal c   : unsigned(7 downto 0);
-	
+
 	c <= a + b;
 
+### INTEGER Type
+
+An INTEGER signal represents a binary number. The code does not give the numbers of bits in the signal, as it does with std_logic_vector signals. By default an INTEGER has 32-bits and can represent numbers from 2,147,483,647 to -2,147,483,647
+
+### BOOLEAN Type
+
+An BOOLEAN Type can have the values TRUE or FALSE where TRUE is equivalent to 1 and FALSE is equivalent to 0
+
+	SIGNAL Flag : Boolean;
+
+### ENUMERATION Type
+
+Is one for which the possible values that the signal can have are user specified. The general form of an ENUMERATION is:
+
+	TYPE enumerated_type_name IS (name {, name});
+
+The most common use of a enumeration type is for specifying the state of a finite-state machine.
+
+	TYPE State_type IS (stateA, stateB, stateC);
+	SIGNAL y : State_type;
+
+This declares a signal named y, for which the legal values are stateA, stateB, stateC
+
+### CONSTANT Data Objects
+
+A CONSTANT is a data object whose value cannot be changed. Unlike a Signal a CONSTANT does not represent a wire in a circuit. The general form  of a CONSTANT declaration is
+
+	CONSTANT constant_name : type_name := constant value;
+
+The purpose of a constant is to improve the readability of the code, by using the name of the constant instead of a value or number.
+
+Example
+
+	CONSATNT constant_name : std_logic_vector(3 downto 0) := "0000";
+
+### VARIABLE Data object
+
+1. VARIABLE are used sometimes to hold the result of a computation and for the index in loops.
+
+### Type conversion
+
+Necessary to do inside a process, we need to include numeric_std for modern conversions
+
+	library ieee;
+	use ieee.std_logic_1164.all;
+	use ieee.numeric_std.all;
+
+	entity integer_to_slv is
+	  port (
+	    clk : in  std_logic;
+	    y   : in  integer range 0 to 255;
+	    x   : out std_logic_vector(7 downto 0)
+	  );
+	end entity integer_to_slv;
+
+	architecture rtl of integer_to_slv is
+	begin
+
+	  process(clk)
+	  begin
+	    if rising_edge(clk) then
+	      x <= std_logic_vector(to_unsigned(y, 8));
+	    end if;
+	  end process;
+
+	end architecture rtl;
+
+### Arrays
+
+BIT_VECTOR and STD_LOGIC_VECTOR types are arrays of the BIT and STD_LOGIC signals, respectively. The definition of these arrays which are provided as part of the VHDL standards are:
+
+	TYPE BIT_VECTOR IS ARRAY(NATURAL RANGE <>) OF BIT;
+	TYPE STD_LOGIC_VECTOR IS ARRAY(NATURAL RANGE <>) OF STD_LOGIC;
+
+The syntax (NATURAL RANGE <>) has the effect of allowing the user to set the size of the array when a data object of either type is declared. Arrays of any type can be defined by the user. For example:
+
+	TYPE Byte is ARRAY(7 downto 0) of std_logic;
+	SIGNAL x: Byte;
+
+Example that defines a two-dimensional array
+
+	TYPE RegArray IS ARRAY(3 downto 0) OF STD_LOGIC_VECTOR(7 downto 0));
+	SIGNAL R : RegArray;
+
+The syntax R(i), where 3 >= i >= 0 is used to refer t element i of the array. The syntax R(i)(j), where 7 >= j >= 0, is used to refer to one bit in the array R(i). This bit has the type STD_LOGIC. 
+
+### Operator 
+
+Precedence | Operator Class | Operator -
+Highest | Miscelaneous | **,ABS, NOT -
+| Multiplying |*,/,MOD,REM -
+| Sign | +,- -
+| Adding |+,-,& -
+| Relational | "=,/=,<,<=,>,=>” -
+Lowest |Logical	| AND, OR, NAND, NOR, XOR, XNOR - 
 

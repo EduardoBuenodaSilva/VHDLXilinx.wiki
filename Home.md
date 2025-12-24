@@ -351,8 +351,7 @@ A circuit or a subcircuit described in VHDL is called a design entity, or just e
 <table>
   <thead>
     <tr>
-      <th>Outer Header 1</th>
-      <th>Outer Header 2</th>
+      <th>Entity</th>
     </tr>
   </thead>
   <tbody>
@@ -362,28 +361,22 @@ A circuit or a subcircuit described in VHDL is called a design entity, or just e
         <table>
           <thead>
             <tr>
-              <th>Inner Header A</th>
-              <th>Inner Header B</th>
+              <th>File</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Inner Content A1</td>
-              <td>Inner Content B1</td>
+              <td>Entity Declaration</td>
             </tr>
             <tr>
-              <td>Inner Content A2</td>
-              <td>Inner Content B2</td>
+              <td>Architecture</td>
             </tr>
           </tbody>
         </table>
         <!-- Inner Table ends here -->
       </td>
-      <td>Outer Content 2</td>
     </tr>
     <tr>
-      <td>Outer Content 3</td>
-      <td>Outer Content 4</td>
     </tr>
   </tbody>
 </table>

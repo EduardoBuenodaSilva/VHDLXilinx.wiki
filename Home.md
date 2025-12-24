@@ -326,11 +326,11 @@ The syntax R(i), where 3 >= i >= 0 is used to refer t element i of the array. Th
 
 ### Operator 
 
-Precedence | Operator Class | Operator -
-Highest | Miscelaneous | **,ABS, NOT -
-| Multiplying |*,/,MOD,REM -
-| Sign | +,- -
-| Adding |+,-,& -
-| Relational | "=,/=,<,<=,>,=>” -
-Lowest |Logical	| AND, OR, NAND, NOR, XOR, XNOR - 
-
+| Precedence | Operator Class | Operators |
+|------------|----------------|-----------|
+| Highest    | Miscellaneous  | `**`, `ABS`, `NOT` |
+|            | Multiplying    | `*`, `/`, `MOD`, `REM` |
+|            | Sign           | `+`, `-` |
+|            | Adding         | `+`, `-`, `&` |
+|            | Relational     | `=`, `/=`, `<`, `<=`, `>`, `>=` |
+| Lowest     | Logical        | `AND`, `OR`, `NAND`, `NOR`, `XOR`, `XNOR` |

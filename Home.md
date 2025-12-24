@@ -401,9 +401,15 @@ The inputs and outputs are specified using the keyword PORT, whether each port i
     </tr>
     <tr>
       <td>OUT</td>
-      <td>SIGNAL that is an OUTPUT. The value of the signal can not be used inside the entity. This means that in an assignment statement, the signal can appear only to the left of the <= operator.</td>
+      <td>SIGNAL that is an OUTPUT. The value of the signal can not be used inside the entity. Which means that in an assignment statement, the signal can appear only to the left of the <= operator.</td>
     </tr>
     <tr>
+      <td>INOUT</td>
+      <td>SIGNAL that is both an INPUT and an OUTPUT. This mode of signal can be read and write.</td>
+    </tr>    
+    <tr>
+   	  <td>BUFFER</td>
+      <td>SIGNAL that is an OUTPUT. The value of the signal can be used inside the entity. Which means that in an assignment statement, the signal can appear in both sides of the <= operator.</td>
     </tr>
   </tbody>
 </table>

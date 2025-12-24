@@ -361,12 +361,12 @@ A circuit or a subcircuit described in VHDL is called a design entity, or just e
         <table>
           <thead>
             <tr>
-              <th>File</th>
+              <th>Declarations</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Entity Declaration</td>
+              <td>Entity</td>
             </tr>
             <tr>
               <td>Architecture</td>

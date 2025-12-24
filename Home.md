@@ -348,26 +348,45 @@ A circuit or a subcircuit described in VHDL is called a design entity, or just e
 	1. Entity: Specifies the inputs and outputs.
 	2. Archtecture: Which give the circuits details.
 
-+----------------------------------+
-|              ENTITY              |
-|----------------------------------|
-| - Name                           |
-| - Generics                       |
-| - Port Declarations              |
-|   • Inputs                       |
-|   • Outputs                      |
-|   • Inouts                       |
-+----------------------------------+
-                |
-                | binds to
-                v
-+----------------------------------+
-|           ARCHITECTURE           |
-|----------------------------------|
-| - Internal Signals               |
-| - Components                     |
-| - Processes                      |
-|   • Sequential logic             |
-|   • Combinational logic          |
-| - Concurrent Statements          |
-+----------------------------------+
+<table>
+  <thead>
+    <tr>
+      <th>Outer Header 1</th>
+      <th>Outer Header 2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        <!-- Inner Table starts here -->
+        <table>
+          <thead>
+            <tr>
+              <th>Inner Header A</th>
+              <th>Inner Header B</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Inner Content A1</td>
+              <td>Inner Content B1</td>
+            </tr>
+            <tr>
+              <td>Inner Content A2</td>
+              <td>Inner Content B2</td>
+            </tr>
+          </tbody>
+        </table>
+        <!-- Inner Table ends here -->
+      </td>
+      <td>Outer Content 2</td>
+    </tr>
+    <tr>
+      <td>Outer Content 3</td>
+      <td>Outer Content 4</td>
+    </tr>
+  </tbody>
+</table>
+
+#### Entity Declaration 
+

@@ -396,8 +396,12 @@ The inputs and outputs are specified using the keyword PORT, whether each port i
   </thead>
   <tbody>
     <tr>
-      <td> IN</td>
+      <td>IN</td>
       <td>SIGNAL that is an INPUT</td>
+    </tr>
+    <tr>
+      <td>OUT</td>
+      <td>SIGNAL that is an OUTPUT. The value of the signal can not be used inside the entity. This means that in an assignment statement, the signal can appear only to the left of the <= operator.</td>
     </tr>
     <tr>
     </tr>

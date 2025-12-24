@@ -4,6 +4,8 @@
 
 VHDL is not case sensitive
 
+## Data Objects, Signals, Variables and Operators
+
 ### Comment
 
 	--This a Valid Comment in VHDL
@@ -326,6 +328,8 @@ The syntax R(i), where 3 >= i >= 0 is used to refer t element i of the array. Th
 
 ### Operator 
 
+Operator in the same class have the same precedence, in a logic expression the opeators are evaluated from left to right. PArentheses should always be used to ensure the correct  interpretation of the expression.
+
 | Precedence | Operator Class | Operators |
 |------------|----------------|-----------|
 | Highest    | Miscellaneous  | `**`, `ABS`, `NOT` |
@@ -334,3 +338,22 @@ The syntax R(i), where 3 >= i >= 0 is used to refer t element i of the array. Th
 |            | Adding         | `+`, `-`, `&` |
 |            | Relational     | `=`, `/=`, `<`, `<=`, `>`, `>=` |
 | Lowest     | Logical        | `AND`, `OR`, `NAND`, `NOR`, `XOR`, `XNOR` |
+
+## Design
+
+### VHDL Design Entity 
+
+A circuit or a subcircuit described in VHDL is called a design entity, or just entity, the entity has two main parts
+
+	1. Entity: Specifies the inputs and outputs.
+	2. Archtecture: Which give the circuits details.
+
++----------------+
+| Entity         |
+|+--------------+|
+||Entity Declare||
+|+--------------+|
+|+--------------+|
+||Archtecture   ||
+|+--------------+|
++----------------+

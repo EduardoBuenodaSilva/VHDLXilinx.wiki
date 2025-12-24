@@ -383,3 +383,23 @@ A circuit or a subcircuit described in VHDL is called a design entity, or just e
 
 #### Entity Declaration 
 
+The inputs and outputs in an entity are specified using the ENTITY Declaration, the name of the entity can be any legal VHDL name, the "[]", indicates a optional item. 
+
+The inputs and outputs are specified using the keyword PORT, whether each port is a INPUT, OUTPUT or a bidirectional signal it is specified in the mode of the port, if the mode is not specified by default it is an input.
+
+<table>
+  <thead>
+    <tr>
+      <th>Mode</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td> IN</td>
+      <td>SIGNAL that is an INPUT</td>
+    </tr>
+    <tr>
+    </tr>
+  </tbody>
+</table>

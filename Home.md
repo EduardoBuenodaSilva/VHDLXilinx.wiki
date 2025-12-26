@@ -328,7 +328,7 @@ The syntax R(i), where 3 >= i >= 0 is used to refer t element i of the array. Th
 
 ### Operator 
 
-Operator in the same class have the same precedence, in a logic expression the opeators are evaluated from left to right. PArentheses should always be used to ensure the correct  interpretation of the expression.
+Operator in the same class have the same precedence, in a logic expression the opeators are evaluated from left to right. Parentheses should always be used to ensure the correct  interpretation of the expression.
 
 | Precedence | Operator Class | Operators |
 |------------|----------------|-----------|
@@ -385,6 +385,11 @@ A circuit or a subcircuit described in VHDL is called a design entity, or just e
 
 The inputs and outputs in an entity are specified using the ENTITY Declaration, the name of the entity can be any legal VHDL name, the "[]", indicates a optional item. 
 
+	ENTITY 	entity_name IS 
+		PORT([SIGNAL] signal_name{, signal_name} : [mode] type_name;
+			 [SIGNAL] signal_name{, signal_name} : [mode] type_name;)
+	END entity_name;
+
 The inputs and outputs are specified using the keyword PORT, whether each port is a INPUT, OUTPUT or a bidirectional signal it is specified in the mode of the port, if the mode is not specified by default it is an input.
 
 <table>
@@ -413,3 +418,8 @@ The inputs and outputs are specified using the keyword PORT, whether each port i
     </tr>
   </tbody>
 </table>
+
+
+### Architecture Declaration
+
+An Architecture provides the ciruit details for an ENTITY. It has two main parts the declarative region and the body. The declarative region comes before the BEGIN keyword. It can be used to declare signals, user defined types, and constants. It can also be used to declare components and to specify attributes.

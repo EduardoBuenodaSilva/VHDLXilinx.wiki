@@ -423,3 +423,54 @@ The inputs and outputs are specified using the keyword PORT, whether each port i
 ### Architecture Declaration
 
 An Architecture provides the ciruit details for an ENTITY. It has two main parts the declarative region and the body. The declarative region comes before the BEGIN keyword. It can be used to declare signals, user defined types, and constants. It can also be used to declare components and to specify attributes.
+
+The functionality of an enity is specified in the architecture body, which follows the BEGIN keyword. This specification involves statements that defines the logic functions in the circuit, which can be given in a variaty of ways.
+
+Example 
+
+The following code represents a fulladder circuit, the entity specifies the input and output signals
+
+	Mapping:
+	
+	#USER LEDs
+	NET "LED<0>" LOC = "P4" | IOSTANDARD = LVCMOS33;
+	NET "LED<1>" LOC = "N5" | IOSTANDARD = LVCMOS33;
+	
+	#USER PUSHBUTTONS
+	
+	NET "KEY1" LOC = "C3" | IOSTANDARD = LVCMOS33;
+	NET "KEY2" LOC = "D3" | IOSTANDARD = LVCMOS33;
+	NET "KEY3" LOC = "E4" | IOSTANDARD = LVCMOS33;
+	
+	VHDL 
+	
+	library IEEE;
+	use IEEE.STD_LOGIC_1164.ALL;
+	
+	entity fulladder is
+		port( KEY1, KEY2, KEY3 : IN STD_LOGIC;
+			   LED : OUT STD_LOGIC_VECTOR(1 downto 0));
+	end fulladder;
+	
+	architecture Behavioral of fulladder is
+		signal cin, x, y: std_logic;
+		signal s, cout: std_logic;
+		
+		--cin Carry in
+		--x first bit
+		--y second bit
+		
+		--s sum bit
+		--cout carry out
+	begin
+		cin <= not KEY1;
+		x <= not KEY2;
+		Y <= not KEY3;
+		
+		s <= (x xor y xor cin);
+		cout <= (x and y) or (x and cin) or (y and cin);
+		
+		LED(0) <= s;
+		LED(1) <= cout;
+
+	end Behavioral;

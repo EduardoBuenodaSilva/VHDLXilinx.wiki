@@ -152,3 +152,35 @@ An example of a library that had been discussed is the library provided by IEEE,
 		[SIGNAL delcarations]
 		[COMPONENT declarations]
 	end package_name
+
+The current area of package creation can be referenced by the word work, this means that the syntesizer will search in the current directory to find the package just declared.
+
+	LIBRARY work; 						-- the current project library
+	USE work.user_package_name.all;
+
+The compilation order matters for example:
+
+	1) adder_pkg.vhd
+	2) full_adder.vhd
+	3) adder16.vhd
+
+Signals declared in packages are like global variables used in computer programming languages, in contrast a signal declared in an architecture can be used only insed that architecture. Such signals are analogous to local variales in a programming language.
+
+### Using a subcircuit
+
+A VHDL entity defined in one source code file can be used as subcircuit in another source code file. In VHDL jargon, the subcircuit is called a component. A subcircuit must be declared usign a component declaration.
+
+This statement specifies the name of the subcircuit and gives the names of its inputs and outputs ports. The component declaration can appear either in the declaration region of an architecture or in a package declaration. The general form is:
+
+	COMPONENT component_name
+		[GENERIC (parameter_name : integer := default_value
+				  parameter_name : integer := default_value);]
+		PORT([SIGNAL] signal_name {, signal_name} : [mode] type_name;
+			 [SIGNAL] signal_name {, signal_name} : [mode] type_name);
+	END COMPONENT;
+
+Once the component declarion is given, the component can be instantiated as subcircuit. This is done using a component instatiation statement. It has the general form 
+
+	instance_name : component_name PORT_MAP(
+		formal_name => actual_name {, formal_name => actual_name});
+
